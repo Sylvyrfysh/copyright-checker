@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "copyright-checker"
+version = "0.1.0"
+description = "Library and pre-commit hook to validate and fix copyright headers in source files."
+requires-python = ">=3.11"
+license = "GPL-3.0-or-later"
+authors = [
+    { name = "Nick Johnson", email = "sylvyrfysh@gmail.com" },
+]
+maintainers = [
+    { name = "Nick Johnson", email = "sylvyrfysh@gmail.com" },
+]
+readme = "README.md"
+keywords = ["pre-commit", "precommit", "pre_commit", "copyright"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: Version Control :: Git",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+]
+dependencies = []
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+extend-select = ["W505"]
+
+[tool.ruff.lint.pycodestyle]
+max-doc-length = 100
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/copyright_checker"]
+
+[dependency-groups]
+dev = [
+    "hatchling>=1.27.0",
+    "pytest>=9.0.2",
+    "ruff==0.17.7", # Keep in sync with pre-commit
+]
