@@ -27,7 +27,9 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
 ]
-dependencies = []
+dependencies = [
+    "codelang-detect>=1.2.0",
+]
 
 [tool.ruff]
 line-length = 100

@@ -3,6 +3,15 @@ revision = 5
 requires-python = ">=3.11"
 
 [[package]]
+name = "codelang-detect"
+version = "1.2.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/eb/2e/163be514135e35f389792a2ba6b8483a3ac064198a43892ff736daacce47/codelang_detect-1.2.0.tar.gz", hash = "sha256:be02917554bc1162ad446fccd805b9e3f7fb73f406a9c850b09aa30b2d35a347", size = 21304, upload-time = "2026-08-28T18:42:03.898Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/4d/69/c826d9b75f5d668cedc805d2dca5911dce44a46f2369ebb487aefb7f4263/codelang_detect-1.2.0-py3-none-any.whl", hash = "sha256:01328faa6a827495c001379f1146a0a331a215b80a4d12ad3810912c8b1a36c4", size = 15364, upload-time = "2026-08-28T18:42:02.91Z" },
+]
+
+[[package]]
 name = "colorama"
 version = "0.4.6"
 source = { registry = "https://pypi.org/simple" }
@@ -15,6 +24,9 @@ wheels = [
 name = "copyright-checker"
 version = "0.1.0"
 source = { editable = "." }
+dependencies = [
+    { name = "codelang-detect" },
+]
 
 [package.dev-dependencies]
 dev = [
@@ -24,6 +36,7 @@ dev = [
 ]
 
 [package.metadata]
+requires-dist = [{ name = "codelang-detect", specifier = ">=1.2.0" }]
 
 [package.metadata.requires-dev]
 dev = [
