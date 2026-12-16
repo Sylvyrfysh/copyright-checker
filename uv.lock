@@ -20,6 +20,7 @@ source = { editable = "." }
 dev = [
     { name = "hatchling" },
     { name = "pytest" },
+    { name = "ruff" },
 ]
 
 [package.metadata]
@@ -28,6 +29,7 @@ dev = [
 dev = [
     { name = "hatchling", specifier = ">=1.27.0" },
     { name = "pytest", specifier = ">=9.0.2" },
+    { name = "ruff", specifier = "==0.17.7" },
 ]
 
 [[package]]
