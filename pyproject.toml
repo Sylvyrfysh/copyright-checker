@@ -31,6 +31,9 @@ dependencies = [
     "codelang-detect>=1.2.0",
 ]
 
+[project.scripts]
+copyright-checker = "copyright_checker.hook:main"
+
 [tool.ruff]
 line-length = 100
 

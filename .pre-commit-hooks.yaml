@@ -1,0 +1,23 @@
+---
+# Pre-commit hooks provided by this repository.
+# Add to your .pre-commit-config.yaml like this:
+#
+#   repos:
+#     - repo: https://github.com/Sylvyrfysh/copyright-checker
+#       rev: v0.1.0
+#       hooks:
+#         - id: copyright-checker
+#           args: [--header-template, "Copyright {years} My Company. All Rights Reserved."]
+#         # To automatically fix headers:
+#         # - id: copyright-checker
+#         #   args: [--header-template, "Copyright {years} My Company. All Rights Reserved.", --fix]
+#         # To override the target year:
+#         # - id: copyright-checker
+#         #   args: [--header-template, "Copyright {years} My Company. All Rights Reserved.", --year, "2025"]
+
+- id: copyright-checker
+  name: Copyright header check
+  language: python
+  entry: copyright-checker
+  types_or: [ c, c++, python, java, kotlin, scala, shell ]
+  additional_dependencies: [ ]
