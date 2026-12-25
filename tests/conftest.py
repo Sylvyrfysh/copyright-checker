@@ -13,14 +13,17 @@
 
 """Shared pytest fixtures for the test suite."""
 
+import os
 import subprocess
+from collections.abc import Generator
 from pathlib import Path
+from typing import Any
 
 import pytest
 
 
 @pytest.fixture()
-def tmp_git_repo(tmp_path: Path) -> Path:
+def tmp_git_repo(tmp_path: Path) -> Generator[Path, Any, None]:
     """Create a temporary git repository and return its root path."""
     subprocess.run(["git", "init", str(tmp_path)], check=True, capture_output=True)
     subprocess.run(
@@ -42,4 +45,11 @@ def tmp_git_repo(tmp_path: Path) -> Path:
         capture_output=True,
         cwd=tmp_path,
     )
-    return tmp_path
+
+    # pre-commit works in the CWD with relative paths, so mock that
+    cwd = os.getcwd()
+    os.chdir(tmp_path)
+
+    yield tmp_path
+
+    os.chdir(cwd)

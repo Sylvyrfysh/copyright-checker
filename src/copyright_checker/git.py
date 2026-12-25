@@ -26,14 +26,13 @@ import subprocess
 from pathlib import Path
 
 
-def _git(args: list[str], cwd: Path) -> subprocess.CompletedProcess:
+def _git(args: list[str]) -> subprocess.CompletedProcess:
     """A git wrapper. Intentionally lets subprocess errors bubble up."""
     return subprocess.run(
         ["git", *args],
         capture_output=True,
         text=True,
         check=False,
-        cwd=cwd,
         timeout=5,
     )
 
@@ -45,8 +44,7 @@ def is_file_staged(path: Path) -> bool:
     changes to be made don't pick up the year of the last committed change.
     """
 
-    cwd = path.parent.absolute()
-    r = _git(["diff", "--cached", "--name-only", "--", path.name], cwd)
+    r = _git(["diff", "--cached", "--name-only", "--", str(path)])
     r.check_returncode()
 
     return bool(r.stdout.strip())
@@ -56,17 +54,14 @@ def get_last_commit_year(path: Path) -> int | None:
     """Returns the last commit year from the *path*, or None if the path has not been
     committed yet.
     """
-    cwd = path.parent
     has_commits = _git(
         ["rev-parse", "HEAD"],
-        cwd,
     )
     if has_commits.returncode == 128:
         return None
 
     r = _git(
         ["log", "-1", "--format=%cs", "--", str(path)],
-        cwd,
     )
     r.check_returncode()
 
